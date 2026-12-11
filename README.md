@@ -10,6 +10,8 @@
 [![Eklenti](https://img.shields.io/badge/eklenti-8-blue)](./addons)
 [![Lisans](https://img.shields.io/badge/lisans-GPL--3.0--or--later-green)](./LICENSE)
 [![Dil](https://img.shields.io/badge/aray%C3%BCz-T%C3%BCrk%C3%A7e-red)](./README.md)
+[![Sürüm](https://img.shields.io/github/v/release/emrullahalkac72-beep/blender-eklenti-koleksiyonu?label=s%C3%BCr%C3%BCm&color=blue)](https://github.com/emrullahalkac72-beep/blender-eklenti-koleksiyonu/releases)
+[![Validate](https://github.com/emrullahalkac72-beep/blender-eklenti-koleksiyonu/actions/workflows/validate.yml/badge.svg)](https://github.com/emrullahalkac72-beep/blender-eklenti-koleksiyonu/actions/workflows/validate.yml)
 
 Bu depo, günlük Blender iş akışında kullanılan eklentilerin tek bir yerde toplandığı bir koleksiyondur.
 Eklentiler birbirinden bağımsızdır; ihtiyacınız olanı tek tek kurabilir veya hepsini birlikte kullanabilirsiniz.
