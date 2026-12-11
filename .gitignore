@@ -35,3 +35,6 @@ desktop.ini
 *.log
 *.orig
 *.rej
+
+# Yayın paketleri
+dist/

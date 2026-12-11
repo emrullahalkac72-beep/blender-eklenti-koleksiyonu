@@ -47,6 +47,13 @@ Pull request öncesinde en az şu sürümlerde deneyin:
 | Extension | Blender 4.2+ |
 | QuickMaterial Pro | Blender 4.5 LTS |
 
+Depodaki otomatik kontroller:
+
+```bash
+python tools/check_links.py             # Markdown bağlantıları
+python tools/package_addons.py --check  # Eklenti meta verileri ve ZIP yapısı
+```
+
 Testte şunları kontrol edin:
 
 - Eklenti hatasız etkinleşiyor ve devre dışı bırakılıyor.

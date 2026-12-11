@@ -19,7 +19,13 @@ Biçim [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) temellidir.
   - PBR Asset Studio
   - QuickMaterial Pro
 - Kurulum kılavuzu, uyumluluk matrisi, katkı rehberi ve issue/PR şablonları eklendi.
-- GPL-3.0 lisans metni ve `.gitignore` eklendi.
+- GitHub'a yayınlama rehberi (`docs/github-yayinlama.md`) eklendi.
+- Depo kapak görseli (`docs/gorseller/kapak.svg`) ve ekran görüntüsü kılavuzu eklendi.
+- `tools/check_links.py` ile Markdown bağlantı kontrolü eklendi.
+- `tools/package_addons.py` ile doğrulama, paketleme ve SHA256 özeti üretimi eklendi.
+- GitHub Actions doğrulama iş akışı (`.github/workflows/validate.yml`) eklendi.
+- `.editorconfig` ve genişletilmiş `.gitignore` eklendi.
+- GPL-3.0 lisans metni eklendi.
 
 ### Eklenti sürümleri
 

@@ -1,5 +1,9 @@
 # Blender Eklenti Koleksiyonu
 
+<p align="center">
+  <img src="./docs/gorseller/kapak.svg" alt="Blender Eklenti Koleksiyonu" width="100%">
+</p>
+
 **Mimarlık, mekanik, tesisat, CAD ve malzeme üretimi için 8 güçlü Blender eklentisi.**
 
 [![Blender](https://img.shields.io/badge/Blender-3.6%2B%20%E2%80%93%204.5-orange?logo=blender&logoColor=white)](https://www.blender.org/)
@@ -19,6 +23,8 @@ Eklentiler birbirinden bağımsızdır; ihtiyacınız olanı tek tek kurabilir v
 - [Eklenti detayları](#eklenti-detayları)
 - [Uyumluluk matrisi](#uyumluluk-matrisi)
 - [Depo yapısı](#depo-yapısı)
+- [Paketleme ve doğrulama](#paketleme-ve-doğrulama)
+- [GitHub'a yayınlama](#githuba-yayınlama)
 - [Sık sorulan sorular](#sık-sorulan-sorular)
 - [Katkı ve geri bildirim](#katkı-ve-geri-bildirim)
 - [Lisans](#lisans)
@@ -64,6 +70,8 @@ Eklentiler birbirinden bağımsızdır; ihtiyacınız olanı tek tek kurabilir v
 
 > **Blender 4.2+ notu:** `hizala_pro` paketi `blender_manifest.toml` içeren bir **Blender Extension**'dır.
 > **Edit ▸ Preferences ▸ Get Extensions** sayfasındaki açılır menüden **Install from Disk...** ile de kurabilirsiniz.
+
+Kurulum dosyalarının tam listesi ve paket türleri: [addons/README.md](./addons/README.md).
 
 ### Kurulum sonrası
 
@@ -240,8 +248,17 @@ Eklentiler birbirinden bağımsızdır; ihtiyacınız olanı tek tek kurabilir v
 ├── LICENSE
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
+├── .editorconfig
 ├── .gitignore
+├── .github/
+│   ├── workflows/
+│   │   └── validate.yml
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── bug_report.md
+│   │   └── feature_request.md
+│   └── PULL_REQUEST_TEMPLATE.md
 ├── addons/
+│   ├── README.md
 │   ├── cad_precision/
 │   │   └── CAD_FULL.py
 │   ├── mimar_atolyesi/
@@ -258,18 +275,25 @@ Eklentiler birbirinden bağımsızdır; ihtiyacınız olanı tek tek kurabilir v
 │   │   └── pbr_asset_studio.zip
 │   └── quickmaterial_pro/
 │       └── quickmaterial_pro.zip
-└── docs/
-    ├── kurulum.md
-    ├── uyumluluk.md
-    └── eklentiler/
-        ├── cad-precision.md
-        ├── mimar-atolyesi.md
-        ├── tesisat-pro.md
-        ├── pbr-master.md
-        ├── hizala-pro.md
-        ├── mekanik-parca-olusturucu.md
-        ├── pbr-asset-studio.md
-        └── quickmaterial-pro.md
+├── docs/
+│   ├── kurulum.md
+│   ├── uyumluluk.md
+│   ├── github-yayinlama.md
+│   ├── gorseller/
+│   │   ├── README.md
+│   │   └── kapak.svg
+│   └── eklentiler/
+│       ├── cad-precision.md
+│       ├── mimar-atolyesi.md
+│       ├── tesisat-pro.md
+│       ├── pbr-master.md
+│       ├── hizala-pro.md
+│       ├── mekanik-parca-olusturucu.md
+│       ├── pbr-asset-studio.md
+│       └── quickmaterial-pro.md
+└── tools/
+    ├── check_links.py
+    └── package_addons.py
 ```
 
 **Depoyu klonlama:**
@@ -278,7 +302,33 @@ Eklentiler birbirinden bağımsızdır; ihtiyacınız olanı tek tek kurabilir v
 git clone https://github.com/emrullahalkac72-beep/blender-eklenti-koleksiyonu.git
 ```
 
-**GitHub'a yükleme (ilk kez):**
+---
+
+## Paketleme ve doğrulama
+
+Depo, yayın öncesi doğrulama ve paketleme betikleri içerir:
+
+```bash
+python tools/check_links.py             # Markdown bağlantılarını denetler
+python tools/package_addons.py --check  # Eklenti meta verilerini ve ZIP yapısını doğrular
+python tools/package_addons.py          # dist/ altında yayın paketleri ve SHA256 üretir
+```
+
+- `dist/` klasörü sürüm kontrolüne eklenmez; GitHub Releases'e yüklenmek üzere üretilir.
+- Paketler `dist/<eklenti>-<sürüm>.(py|zip)` biçiminde adlandırılır.
+- `dist/SHA256SUMS.txt` indirilen dosyaların bütünlüğünü doğrulamak için kullanılabilir.
+- CI (`.github/workflows/validate.yml`) her push ve pull request'te aynı kontrolleri çalıştırır.
+
+---
+
+## GitHub'a yayınlama
+
+Ayrıntılı adımlar için [docs/github-yayinlama.md](./docs/github-yayinlama.md) sayfasına bakın.
+
+1. GitHub'da **boş** bir depo oluşturun (README, `.gitignore` veya lisans eklemeyin).
+2. Yerel depoya `origin` uzak adresini ekleyin.
+3. `main` dalını gönderin.
+4. İlk sürümü (`v1.0.0`) `dist/` paketleriyle yayınlayın.
 
 ```bash
 git remote add origin https://github.com/emrullahalkac72-beep/blender-eklenti-koleksiyonu.git
@@ -287,6 +337,7 @@ git push -u origin main
 ```
 
 > Depo adı farklıysa `origin` adresini kendi GitHub depo adresinizle değiştirin.
+> GitHub CLI kullanıyorsanız `gh repo create` ve `gh release create` komutları aynı işi tek adımda yapar.
 
 ---
 
